@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitEscrow — proof-gated bounty escrow for AI agents on Stellar</title>
+<style>
+  :root { --bg:#070b16; --card:#0e1628; --line:#1e2c4d; --text:#e8eefc; --muted:#93a4c8;
+          --accent:#5eead4; --accent2:#fbbf24; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+         background:radial-gradient(1000px 500px at 80% -10%,#123 0,var(--bg) 60%); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:2.2rem; margin:0 0 6px; letter-spacing:-.02em; }
+  h1 .orbit { color:var(--accent); }
+  .tag { color:var(--muted); font-size:1.05rem; margin:0 0 28px; max-width:44em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:18px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 8px; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .big { font-size:1.5rem; font-weight:700; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 4px; }
+  .step { background:#12203f; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.92rem; }
+  .arrow { color:var(--accent); font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; word-break:break-all; }
+  a:hover { text-decoration:underline; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.85em; }
+  .pill { display:inline-block; border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:700; }
+  .Released { background:#0d2b26; color:var(--accent); }
+  .Refunded { background:#2b1d0d; color:var(--accent2); }
+  .Resolved { background:#1d1430; color:#c4b5fd; }
+  .note { color:var(--muted); font-size:.9rem; }
+  section { margin-top:34px; }
+  h2 { font-size:1.25rem; margin:0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="orbit">Orbit</span>Escrow</h1>
+  <p class="tag">Proof-gated bounty escrow for AI agents on Stellar. The payer locks XLM,
+  the worker commits a proof hash, and <strong>silence counts as approval</strong> — after the
+  review window anyone can release the funds, so a delivered agent can never be ghosted.
+  No proof by the deadline? Anyone refunds the payer. Optional arbiter splits disputes.</p>
+
+  <div class="flow" aria-label="escrow lifecycle">
+    <span class="step">1 · create + lock</span><span class="arrow">→</span>
+    <span class="step">2 · submit proof hash</span><span class="arrow">→</span>
+    <span class="step">3 · approve <em>or</em> silence → auto-release</span><span class="arrow">→</span>
+    <span class="step">worker paid</span>
+  </div>
+  <p class="note">Side exits: proof deadline missed → refund · dispute in review window → arbiter split (bps).</p>
+
+  <section>
+    <h2>Live testnet deployment</h2>
+    <div class="grid">
+      <div class="card"><h3>Contract</h3><div class="mono" id="contract">loading…</div></div>
+      <div class="card"><h3>Escrows in demo</h3><div class="big" id="escrow-count">–</div></div>
+      <div class="card"><h3>Worker reputation</h3><div class="big" id="rep">–</div>
+        <div class="note" id="rep-detail"></div></div>
+      <div class="card"><h3>Worker balance (live Horizon)</h3><div class="big" id="balance">–</div>
+        <div class="note">testnet XLM, fetched in your browser</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Demo transactions — verify every step on-chain</h2>
+    <div class="card" style="padding:6px 18px">
+      <table>
+        <thead><tr><th>Step</th><th>Escrow</th><th>Final state</th><th>Transaction</th></tr></thead>
+        <tbody id="txs"><tr><td colspan="4" class="note">loading proof.json…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">This page is a read-only proof dashboard. The product is the Soroban contract
+    plus the agent-friendly CLI in the repository — every command emits JSON with the tx hash,
+    so an AI agent can verify outcomes instead of trusting a server.</p>
+  </section>
+</main>
+<script>
+const short = (s) => s && s.length > 18 ? s.slice(0, 10) + "…" + s.slice(-6) : s;
+fetch("proof.json").then(r => r.json()).then(async (p) => {
+  document.getElementById("contract").innerHTML =
+    `<a href="${p.contractExplorer}" target="_blank" rel="noopener">${short(p.contract)}</a>`;
+  document.getElementById("escrow-count").textContent = p.escrows.length;
+  const rep = p.workerReputation || {};
+  document.getElementById("rep").textContent = `${rep.completed ?? 0} completed`;
+  document.getElementById("rep-detail").textContent =
+    `${rep.disputes ?? 0} disputes · payer refunded ${p.payerReputation?.refunded ?? 0}×`;
+  const stateByEscrow = {};
+  for (const e of p.escrows) stateByEscrow[e.id] = e.finalState;
+  document.getElementById("txs").innerHTML = p.steps.map(s => `<tr>
+    <td>${s.step}</td><td>#${s.escrowId}</td>
+    <td><span class="pill ${stateByEscrow[s.escrowId] || ""}">${stateByEscrow[s.escrowId] || ""}</span></td>
+    <td class="mono"><a href="${s.explorer}" target="_blank" rel="noopener">${short(s.txHash)}</a></td>
+  </tr>`).join("");
+  try {
+    const acc = await fetch(`https://horizon-testnet.stellar.org/accounts/${p.worker}`).then(r => r.json());
+    const native = acc.balances.find(b => b.asset_type === "native");
+    document.getElementById("balance").textContent = `${Number(native.balance).toFixed(2)} XLM`;
+  } catch { document.getElementById("balance").textContent = "unavailable"; }
+}).catch(() => {
+  document.getElementById("txs").innerHTML =
+    '<tr><td colspan="4" class="note">proof.json not found — run the demo, then scripts/build-web.mjs</td></tr>';
+});
+</script>
+</body>
+</html>

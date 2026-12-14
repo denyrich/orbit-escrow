@@ -1,0 +1,14 @@
+{
+  "network": "testnet",
+  "contractId": "CC2QDORIEJLHUJBRXFVFIPAULTKNP7MNARW2VD63IR4AHO7X7ZX5HNYE",
+  "payer": "GCV2W6SSNTWTQZ7AXME4UN7HZPVJ3SBGXJ2R5YSBC4KCV3JHCJUHCN35",
+  "wasmHash": "2a2619b29c54d678a45c9330bf5f6c8712bf0cd9030937df0249f9d00982fc25",
+  "wasmBytes": 14114,
+  "salt": "e7eaae2371dc9cf77dc34ac5fc2dfebd783b002412642e59c7a6ea2ecdd9be9f",
+  "uploadTx": "2b064e8723895fcbaef2b2038952d8f76b57fd66f078730ac60602f12185c13d",
+  "deployTx": "dbdc5850a7a22b4bc6e418bec4968479aa32cb6b778b74ee6f0fab5067ccda10",
+  "deployedAt": "2026-12-14T15:25:33.198Z",
+  "contractExplorer": "https://stellar.expert/explorer/testnet/contract/CC2QDORIEJLHUJBRXFVFIPAULTKNP7MNARW2VD63IR4AHO7X7ZX5HNYE",
+  "uploadExplorer": "https://stellar.expert/explorer/testnet/tx/2b064e8723895fcbaef2b2038952d8f76b57fd66f078730ac60602f12185c13d",
+  "deployExplorer": "https://stellar.expert/explorer/testnet/tx/dbdc5850a7a22b4bc6e418bec4968479aa32cb6b778b74ee6f0fab5067ccda10"
+}

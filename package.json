@@ -1,0 +1,22 @@
+{
+  "bin": {
+    "orbit": "cli/orbit.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "description": "Proof-gated bounty escrow for AI agents on Stellar \u2014 Soroban contract + agent-friendly CLI",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "orbit-escrow",
+  "scripts": {
+    "build:contract": "stellar contract build",
+    "demo": "node cli/orbit.mjs demo",
+    "test": "node --test cli/*.test.mjs",
+    "test:contract": "cargo test"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

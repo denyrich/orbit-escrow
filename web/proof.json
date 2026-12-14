@@ -1,0 +1,115 @@
+{
+  "network": "testnet",
+  "contract": "CC2QDORIEJLHUJBRXFVFIPAULTKNP7MNARW2VD63IR4AHO7X7ZX5HNYE",
+  "contractExplorer": "https://stellar.expert/explorer/testnet/contract/CC2QDORIEJLHUJBRXFVFIPAULTKNP7MNARW2VD63IR4AHO7X7ZX5HNYE",
+  "payer": "GCV2W6SSNTWTQZ7AXME4UN7HZPVJ3SBGXJ2R5YSBC4KCV3JHCJUHCN35",
+  "worker": "GC66R5UOXCMHNS7H5M6LRPCQ3O5HI4DCEJDW3OSOK7GM465F42KFRIKF",
+  "arbiter": "GCT72AEBTG5J67IA4X3JLHSPQVHIW2YUMVDCFWKILAQ7UJ2OBF72OHHN",
+  "amountXlmEach": "2",
+  "escrows": [
+    {
+      "id": "0",
+      "scenario": "approve",
+      "finalState": "Released"
+    },
+    {
+      "id": "1",
+      "scenario": "autoRelease",
+      "finalState": "Released"
+    },
+    {
+      "id": "2",
+      "scenario": "refund",
+      "finalState": "Refunded"
+    },
+    {
+      "id": "3",
+      "scenario": "dispute",
+      "finalState": "Resolved"
+    }
+  ],
+  "workerReputation": {
+    "completed": 2,
+    "disputes": 1,
+    "refunded": 0
+  },
+  "payerReputation": {
+    "completed": 0,
+    "disputes": 1,
+    "refunded": 1
+  },
+  "steps": [
+    {
+      "step": "create",
+      "escrowId": "0",
+      "txHash": "831fec8190d7be7c2cc8a7d0ccdf7f4b54a53c82d9cb74e364792341dbdf63ce",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/831fec8190d7be7c2cc8a7d0ccdf7f4b54a53c82d9cb74e364792341dbdf63ce"
+    },
+    {
+      "step": "proof",
+      "escrowId": "0",
+      "txHash": "0cd072ae362a7b5eb28280d6c43410daf4bad03ed72b85fbce06f67382da18a2",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0cd072ae362a7b5eb28280d6c43410daf4bad03ed72b85fbce06f67382da18a2"
+    },
+    {
+      "step": "approve",
+      "escrowId": "0",
+      "txHash": "fbaf5e2108bc39f9dd026abcad3a989e588ad6bc4cbbb827e063cdafc59186ed",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fbaf5e2108bc39f9dd026abcad3a989e588ad6bc4cbbb827e063cdafc59186ed"
+    },
+    {
+      "step": "create",
+      "escrowId": "1",
+      "txHash": "d49089b18cf08bfeb1f5a3600c21073e9c7a8e4fc4b43faf1e453922921c3021",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d49089b18cf08bfeb1f5a3600c21073e9c7a8e4fc4b43faf1e453922921c3021"
+    },
+    {
+      "step": "proof",
+      "escrowId": "1",
+      "txHash": "15807d3e490f5b16493901e8a8a66421fa417daaf851d18ef376b192ccb90413",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/15807d3e490f5b16493901e8a8a66421fa417daaf851d18ef376b192ccb90413"
+    },
+    {
+      "step": "auto_release",
+      "escrowId": "1",
+      "txHash": "e10ac676d43eccc1f6bc9e1a34170fde06a8f7f97cd06676e00c2d858b66dc1a",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e10ac676d43eccc1f6bc9e1a34170fde06a8f7f97cd06676e00c2d858b66dc1a"
+    },
+    {
+      "step": "create",
+      "escrowId": "2",
+      "txHash": "66d691543b015ae3ed1be32954b407dcf2ac34b96044f940cd993559e6f7d597",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/66d691543b015ae3ed1be32954b407dcf2ac34b96044f940cd993559e6f7d597"
+    },
+    {
+      "step": "refund",
+      "escrowId": "2",
+      "txHash": "4f8d62bc074707aa537fe1295344fffff4d862c3412baba718ca5eef84d2bc23",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4f8d62bc074707aa537fe1295344fffff4d862c3412baba718ca5eef84d2bc23"
+    },
+    {
+      "step": "create",
+      "escrowId": "3",
+      "txHash": "bbd19104c44c941eda0dbcd3f79ca962271ecb6a6e08c3a54fb948820e33915d",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bbd19104c44c941eda0dbcd3f79ca962271ecb6a6e08c3a54fb948820e33915d"
+    },
+    {
+      "step": "proof",
+      "escrowId": "3",
+      "txHash": "049213bbce5ccd63903dac9639ecaddd4719e28c790527516daf453c25441448",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/049213bbce5ccd63903dac9639ecaddd4719e28c790527516daf453c25441448"
+    },
+    {
+      "step": "dispute",
+      "escrowId": "3",
+      "txHash": "aad1c0fcbf9c6fa81791bb41b96c62e7429c481097b07aa8e15ceff9e729b53e",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/aad1c0fcbf9c6fa81791bb41b96c62e7429c481097b07aa8e15ceff9e729b53e"
+    },
+    {
+      "step": "resolve_70_30",
+      "escrowId": "3",
+      "txHash": "781413d385afebeeff6e20698892e1a483cd4ad53cc482e3d51ca123d91f7364",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/781413d385afebeeff6e20698892e1a483cd4ad53cc482e3d51ca123d91f7364"
+    }
+  ]
+}
