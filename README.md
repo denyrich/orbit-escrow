@@ -73,6 +73,7 @@ Demo run — four escrows, four outcomes, all verifiable:
 Final states read back from the contract after the run: A `Released`, B `Released`, C `Refunded`, D `Resolved`.
 Worker reputation after the demo: 2 completed, 1 dispute(s).
 
+Demo video (61s, real tx hashes): [`docs/orbit-escrow-demo.mp4`](docs/orbit-escrow-demo.mp4).
 A read-only proof dashboard is live at
 <https://denyrich.github.io/orbit-escrow/> (source: [`docs/index.html`](docs/index.html)).
 
