@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Turn a demo run (demo-output.json) + deployment.json into web/proof.json,
-// the data behind the read-only proof dashboard in web/index.html.
+// Turn a demo run (demo-output.json) + deployment.json into docs/proof.json,
+// the data behind the read-only proof dashboard in docs/index.html.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,5 +30,5 @@ const proof = {
   steps: demo.steps,
 };
 
-writeFileSync(join(root, "web", "proof.json"), JSON.stringify(proof, null, 2) + "\n");
-console.log(`web/proof.json written: ${escrows.length} escrows, ${demo.steps.length} transactions`);
+writeFileSync(join(root, "docs", "proof.json"), JSON.stringify(proof, null, 2) + "\n");
+console.log(`docs/proof.json written: ${escrows.length} escrows, ${demo.steps.length} transactions`);

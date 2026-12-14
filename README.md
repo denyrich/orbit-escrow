@@ -73,8 +73,8 @@ Demo run — four escrows, four outcomes, all verifiable:
 Final states read back from the contract after the run: A `Released`, B `Released`, C `Refunded`, D `Resolved`.
 Worker reputation after the demo: 2 completed, 1 dispute(s).
 
-A read-only proof dashboard lives in [`web/index.html`](web/index.html)
-(serve the repo root, e.g. `npx serve .`, then open `/web/`).
+A read-only proof dashboard is live at
+<https://denyrich.github.io/orbit-escrow/> (source: [`docs/index.html`](docs/index.html)).
 
 ## Quickstart (judges: clone → run)
 
@@ -170,8 +170,9 @@ contracts/orbit-escrow/   Soroban contract + 9 unit tests (real SAC token in tes
 cli/orbit.mjs             agent-friendly CLI (JSON out, tx hash per write)
 cli/lib.mjs               pure helpers + unit tests (amounts, hashing, normalize)
 scripts/deploy-testnet.sh build + test + deploy + deployment.json
-scripts/build-web.mjs     demo output -> web/proof.json
-web/index.html            read-only proof dashboard (live Horizon balance)
+scripts/build-web.mjs     demo output -> docs/proof.json
+docs/index.html           proof dashboard (GitHub Pages, live Horizon balance)
+docs/orbit-escrow-demo.mp4 61s demo video with real tx hashes
 deployment.json           testnet contract id + demo accounts
 ```
 
